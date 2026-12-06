@@ -304,7 +304,7 @@ void polyseed_lang_check(const polyseed_lang* lang) {
         const char* prev = lang->words[0];
         for (int i = 1; i < POLYSEED_LANG_SIZE; ++i) {
             const char* word = lang->words[i];
-            assert(("incorrectly sorted wordlist", cmp(&prev, &word) < 0));
+            assert(cmp(&prev, &word) < 0 && "incorrectly sorted wordlist");
             prev = word;
         }
     }
@@ -313,7 +313,7 @@ void polyseed_lang_check(const polyseed_lang* lang) {
         polyseed_str norm;
         const char* word = lang->words[i];
         UTF8_DECOMPOSE(word, norm);
-        assert(("incorrectly normalized wordlist", !strcmp(word, norm)));
+        assert(!strcmp(word, norm) && "incorrectly normalized wordlist");
     }
     /* accented languages must be composed */
     assert(!lang->has_accents || lang->compose);
